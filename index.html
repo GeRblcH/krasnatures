@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заповедники Краснодарского края — Природа Кубани</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f5f0;
+            color: #1a2e1a;
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            background: #ffffff;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #166534;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #ea580c;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #166534;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #166534 0%, #15803d 40%, #14532d 100%);
+            color: white;
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 60%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: 50px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .hero h1 span {
+            color: #86efac;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.85;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #ea580c;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #c2410c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(234,88,12,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.4);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* СТАТИСТИКА */
+        .stats {
+            background: white;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #166534;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        /* ПОИСК И ФИЛЬТРЫ */
+        .search-section {
+            padding: 50px 40px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-section h2 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            color: #1a2e1a;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 14px 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+            min-width: 250px;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: #166534;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 2px solid #d1d5db;
+            border-radius: 50px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #166534;
+            background: #166534;
+            color: white;
+        }
+
+        /* КАТАЛОГ */
+        .catalog {
+            padding: 0 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .reserves-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+        }
+
+        /* КАРТОЧКА */
+        .reserve-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .reserve-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(22,101,52,0.15);
+            border-color: #166534;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            position: relative;
+        }
+
+        .card-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 8px 16px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.4));
+        }
+
+        .card-body {
+            padding: 24px;
+        }
+
+        .card-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #ecfdf5;
+            color: #166534;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1a2e1a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: #f3f4f6;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        .tag-green {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .tag-blue {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .tag-amber {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .card-area {
+            font-size: 13px;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .card-btn {
+            background: #166534;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .card-btn:hover {
+            background: #14532d;
+        }
+
+        /* МОДАЛЬНОЕ ОКНО */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 24px;
+            max-width: 750px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            padding: 30px;
+            background: linear-gradient(135deg, #166534, #14532d);
+            color: white;
+            position: relative;
+        }
+
+        .modal-emoji {
+            font-size: 50px;
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            opacity: 0.8;
+            font-size: 15px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        /* ТАБЫ */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            background: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            border-color: #166534;
+            background: #166534;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .modal-text {
+            font-size: 15px;
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .info-item {
+            background: #f8faf8;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1a2e1a;
+        }
+
+        .info-value.green { color: #166534; }
+        .info-value.blue { color: #1e40af; }
+        .info-value.amber { color: #92400e; }
+
+        /* СПИСКИ ЖИВОТНЫХ И РАСТЕНИЙ */
+        .species-section h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .species-item {
+            background: #f0fdf4;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #166534;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .species-item.animal {
+            background: #fff7ed;
+            color: #9a3412;
+            border-color: #fed7aa;
+        }
+
+        .species-item.bird {
+            background: #eff6ff;
+            color: #1e40af;
+            border-color: #bfdbfe;
+        }
+
+        .species-item.fish {
+            background: #f0f9ff;
+            color: #0369a1;
+            border-color: #bae6fd;
+        }
+
+        /* ИСТОРИЯ */
+        .history-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding-left: 16px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            background: #166534;
+            border-radius: 50%;
+            border: 3px solid #dcfce7;
+        }
+
+        .timeline-year {
+            font-size: 14px;
+            font-weight: 800;
+            color: #166534;
+            margin-bottom: 4px;
+        }
+
+        .timeline-text {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        /* КРАСНАЯ КНИГА */
+        .redbook-section {
+            background: #fef2f2;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #fecaca;
+            margin-bottom: 24px;
+        }
+
+        .redbook-section h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #991b1b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .redbook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 8px;
+        }
+
+        .redbook-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #991b1b;
+            font-weight: 500;
+            border: 1px solid #fecaca;
+        }
+
+        /* О ПРОЕКТЕ */
+        .about-section {
+            background: linear-gradient(135deg, #1a2e1a, #14532d);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            font-size: 16px;
+            opacity: 0.75;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            max-width: 900px;
+            margin: 40px auto 0;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.1);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 13px;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        /* ФУТЕР */
+        footer {
+            background: #111827;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #166534;
+            margin-bottom: 12px;
+        }
+
+        .footer-logo span {
+            color: #ea580c;
+        }
+
+        footer p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        /* НЕТ РЕЗУЛЬТАТОВ */
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            color: #9ca3af;
+            display: none;
+        }
+
+        .no-results h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: #6b7280;
+        }
+
+        /* АДАПТИВ */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .stats {
+                gap: 24px;
+                padding: 30px 20px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .search-section,
+            .catalog {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+
+            .reserves-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 16px 10px;
+            }
+
+            .species-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .tabs {
+                gap: 6px;
+            }
+
+            .tab-btn {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+    <div class="logo">Природа<span>Кубани</span></div>
+    <ul class="nav-links">
+        <li><a href="#catalog">Заповедники</a></li>
+        <li><a href="#about">О проекте</a></li>
+        <li><a href="#footer">Контакты</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-badge">🌿 Краснодарский край</div>
+    <h1>Заповедники<br><span>Краснодарского края</span></h1>
+    <p>Откройте удивительный мир природы Кубани — заповедные леса, горные вершины, редкие животные и уникальные растения, занесённые в Красную книгу России.</p>
+    <div class="hero-buttons">
+        <a href="#catalog" class="btn-primary">Исследовать заповедники</a>
+        <a href="#about" class="btn-secondary">О проекте</a>
+    </div>
+</section>
+
+<!-- СТАТИСТИКА -->
+<div class="stats">
+    <div class="stat-item">
+        <div class="stat-number">7</div>
+        <div class="stat-label">Заповедных территорий</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Видов животных</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">3 000+</div>
+        <div class="stat-label">Видов растений</div>
+    </div>
+    <div class="stat-item">
+        <div class="stat-number">600 000+</div>
+        <div class="stat-label">Га охраняемых территорий</div>
+    </div>
+</div>
+
+<!-- ПОИСК -->
+<section class="search-section" id="catalog">
+    <h2>🌲 Заповедные территории</h2>
+    <div class="search-box">
+        <input
+            type="text"
+            class="search-input"
+            placeholder="🔍 Найти заповедник, животное или растение..."
+            id="searchInput"
+            oninput="filterReserves()"
+        >
+    </div>
+    <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+        <button class="filter-btn" onclick="setFilter('Заповедник', this)">Заповедники</button>
+        <button class="filter-btn" onclick="setFilter('Национальный парк', this)">Национальные парки</button>
+        <button class="filter-btn" onclick="setFilter('Заказник', this)">Заказники</button>
+    </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section class="catalog">
+    <div class="reserves-grid" id="reservesGrid"></div>
+    <div class="no-results" id="noResults">
+        <h3>😔 Ничего не найдено</h3>
+        <p>Попробуйте изменить запрос или фильтр</p>
+    </div>
+</section>
+
+<!-- О ПРОЕКТЕ -->
+<section class="about-section" id="about">
+    <h2>О проекте</h2>
+    <p>
+        Мы создали этот сайт, чтобы рассказать о заповедных территориях Краснодарского края —
+        уникальных природных комплексах, которые хранят биологическое разнообразие
+        Северного Кавказа и Черноморского побережья.
+    </p>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🦅</div>
+            <div class="feature-title">Животный мир</div>
+            <div class="feature-desc">Информация о животных, птицах и рыбах заповедников</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🌺</div>
+            <div class="feature-title">Растения</div>
+            <div class="feature-desc">Редкие и уникальные растения Краснодарского края</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📜</div>
+            <div class="feature-title">История</div>
+            <div class="feature-desc">История создания и развития заповедных территорий</div>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📕</div>
+            <div class="feature-title">Красная книга</div>
+            <div class="feature-desc">Виды, занесённые в Красную книгу России</div>
+        </div>
+    </div>
+</section>
+
+<!-- ФУТЕР -->
+<footer id="footer">
+    <div class="footer-logo">Природа<span>Кубани</span></div>
+    <p>© 2024 — Заповедники Краснодарского края</p>
+    <p style="margin-top: 8px;">Сделано с любовью к природе 🌿</p>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+        <div class="modal-header">
+            <button class="modal-close" onclick="closeModalBtn()">✕</button>
+            <div class="modal-emoji" id="modalEmoji"></div>
+            <div class="modal-title" id="modalTitle"></div>
+            <div class="modal-subtitle" id="modalSubtitle"></div>
+        </div>
+        <div class="modal-body">
+            <!-- ТАБЫ -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('overview', this)">📋 Обзор</button>
+                <button class="tab-btn" onclick="switchTab('animals', this)">🐾 Животные</button>
+                <button class="tab-btn" onclick="switchTab('plants', this)">🌿 Растения</button>
+                <button class="tab-btn" onclick="switchTab('history', this)">📜 История</button>
+            </div>
+
+            <!-- ТАБ: ОБЗОР -->
+            <div class="tab-content active" id="tab-overview">
+                <p class="modal-text" id="modalDesc"></p>
+                <div class="info-grid" id="modalInfoGrid"></div>
+                <div class="redbook-section" id="modalRedbook"></div>
+            </div>
+
+            <!-- ТАБ: ЖИВОТНЫЕ -->
+            <div class="tab-content" id="tab-animals">
+                <div id="modalAnimals"></div>
+            </div>
+
+            <!-- ТАБ: РАСТЕНИЯ -->
+            <div class="tab-content" id="tab-plants">
+                <div id="modalPlants"></div>
+            </div>
+
+            <!-- ТАБ: ИСТОРИЯ -->
+            <div class="tab-content" id="tab-history">
+                <div id="modalHistory"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // ДАННЫЕ ЗАПОВЕДНИКОВ
+    // ==========================================
+    const reserves = [
+        {
+            id: 1,
+            emoji: "🏔️",
+            name: "Кавказский государственный биосферный заповедник",
+            type: "Заповедник",
+            location: "Западный Кавказ",
+            area: "280 335 га",
+            founded: "1924",
+            gradient: "linear-gradient(135deg, #064e3b, #166534)",
+            desc: "Крупнейший горно-лесной заповедник Европы и один из старейших в России. Расположен на северном и южном склонах Западного Кавказа. Является объектом Всемирного природного наследия ЮНЕСКО. Здесь сохранились уникальные девственные леса, альпийские луга и высокогорные ландшафты, не имеющие аналогов в Европе.",
+            animals: {
+                mammals: ["Кавказский зубр", "Западнокавказский тур", "Кавказский благородный олень", "Серна", "Кабан", "Бурый медведь", "Волк", "Рысь", "Лесной кот", "Куница"],
+                birds: ["Кавказский тетерев", "Белоголовый сип", "Бородач", "Чёрный гриф", "Беркут", "Сапсан", "Филин", "Оляпка"],
+                fish: ["Ручьевая форель", "Кавказская крестовка"]
+            },
+            plants: {
+                trees: ["Бук восточный", "Пихта кавказская", "Ель восточная", "Дуб скальный", "Каштан посевной", "Тис ягодный"],
+                flowers: ["Рододендрон кавказский", "Лилия кавказская", "Колокольчик Отрана", "Подснежник Воронова", "Цикламен кавказский", "Морозник кавказский"],
+                rare: ["Самшит колхидский", "Тис ягодный", "Лилия кавказская", "Подснежник Воронова"]
+            },
+            history: [
+                { year: "1888", text: "Великокняжеская охота — территория стала охотничьими угодьями великих князей Романовых." },
+                { year: "1909", text: "Академия наук предложила создать заповедник для охраны зубров на Кавказе." },
+                { year: "1924", text: "12 мая официально учреждён Кавказский зубровый заповедник." },
+                { year: "1940", text: "Получил статус государственного заповедника с расширением территории." },
+                { year: "1979", text: "Получил статус биосферного заповедника ЮНЕСКО." },
+                { year: "1999", text: "Включён в список Всемирного природного наследия ЮНЕСКО." }
+            ],
+            redbook: ["Кавказский зубр", "Западнокавказский тур", "Кавказский тетерев", "Белоголовый сип", "Бородач", "Тис ягодный", "Самшит колхидский"],
+            tags: ["ЮНЕСКО", "Зубры", "Горы"]
+        },
+        {
+            id: 2,
+            emoji: "🌊",
+            name: "Сочинский национальный парк",
+            type: "Национальный парк",
+            location: "Большой Сочи",
+            area: "208 600 га",
+            founded: "1983",
+            gradient: "linear-gradient(135deg, #0e7490, #155e75)",
+            desc: "Один из первых национальных парков России. Охватывает территорию от побережья Чёрного моря до вершин Главного Кавказского хребта. Уникальное сочетание субтропической растительности побережья и горных лесов. На территории расположены знаменитые водопады, каньоны и пещеры.",
+            animals: {
+                mammals: ["Бурый медведь", "Косуля", "Кабан", "Шакал", "Лесной кот", "Куница каменная", "Барсук", "Енотовидная собака"],
+                birds: ["Чёрный аист", "Змееяд", "Малый подорлик", "Сапсан", "Зимородок", "Оляпка", "Стервятник"],
+                fish: ["Черноморская кумжа (форель)", "Колхидский голавль"]
+            },
+            plants: {
+                trees: ["Самшит колхидский", "Тис ягодный", "Бук восточный", "Каштан посевной", "Дуб Гартвиса", "Лапина крылоплодная"],
+                flowers: ["Иглица колхидская", "Подснежник Воронова", "Цикламен кавказский", "Пион кавказский", "Рододендрон понтийский", "Орхидея пальчатокоренник"],
+                rare: ["Самшит колхидский", "Тис ягодный", "Подснежник Воронова", "Иглица колхидская"]
+            },
+            history: [
+                { year: "1930-е", text: "Территория использовалась для лесозаготовок и сельского хозяйства." },
+                { year: "1983", text: "5 мая создан Сочинский национальный парк — один из первых в РСФСР." },
+                { year: "2000-е", text: "Активное развитие экотуризма и экологических троп." },
+                { year: "2014", text: "Часть территории вошла в олимпийскую инфраструктуру зимних Олимпийских игр." },
+                { year: "2020-е", text: "Реализация программ по восстановлению популяции леопарда." }
+            ],
+            redbook: ["Чёрный аист", "Самшит колхидский", "Тис ягодный", "Черноморская кумжа", "Сапсан"],
+            tags: ["Побережье", "Водопады", "Субтропики"]
+        },
+        {
+            id: 3,
+            emoji: "🌿",
+            name: "Утришский заповедник",
+            type: "Заповедник",
+            location: "Полуостров Абрау",
+            area: "10 008 га",
+            founded: "2010",
+            gradient: "linear-gradient(135deg, #3f6212, #4d7c0f)",
+            desc: "Заповедник на Черноморском побережье, созданный для сохранения уникальных средиземноморских ландшафтов и реликтовых лесов. Здесь произрастают можжевеловые и фисташковые леса возрастом до тысячи лет. Территория включает уникальные экосистемы сухих субтропиков.",
+            animals: {
+                mammals: ["Средиземноморская черепаха", "Кабан", "Косуля", "Лисица", "Заяц-русак", "Куница каменная", "Ласка"],
+                birds: ["Змееяд", "Орёл-карлик", "Стервятник", "Чёрный коршун", "Сокол-сапсан", "Средиземноморский буревестник"],
+                fish: ["Морской конёк", "Черноморский лосось", "Скат-хвостокол"]
+            },
+            plants: {
+                trees: ["Можжевельник высокий", "Фисташка туполистная", "Дуб пушистый", "Грабинник восточный", "Скумпия кожевенная"],
+                flowers: ["Пион тонколистный", "Ятрышник пурпурный", "Офрис оводоносная", "Ирис карликовый", "Асфоделина крымская"],
+                rare: ["Можжевельник высокий", "Фисташка туполистная", "Пион тонколистный", "Офрис оводоносная"]
+            },
+            history: [
+                { year: "1994", text: "Создан государственный ландшафтный заказник «Большой Утриш»." },
+                { year: "2000-е", text: "Экологи и общественность боролись за присвоение территории статуса заповедника." },
+                { year: "2010", text: "2 сентября создан Государственный природный заповедник «Утриш»." },
+                { year: "2011", text: "Утверждены границы и режим охраны заповедника." },
+                { year: "2020-е", text: "Развитие научной деятельности и экологического мониторинга." }
+            ],
+            redbook: ["Можжевельник высокий", "Фисташка туполистная", "Змееяд", "Средиземноморская черепаха", "Пион тонколистный"],
+            tags: ["Реликтовые леса", "Черное море", "Можжевельник"]
+        },
+        {
+            id: 4,
+            emoji: "🦆",
+            name: "Приазовский государственный заказник",
+            type: "Заказник",
+            location: "Приазовские плавни",
+            area: "45 000 га",
+            founded: "1958",
+            gradient: "linear-gradient(135deg, #1e3a5f, #1e40af)",
+            desc: "Водно-болотное угодье международного значения в дельте реки Кубань и Приазовских лиманах. Важнейшее место гнездования и миграции водоплавающих и околоводных птиц. Здесь сохраняются уникальные экосистемы плавней — камышовых и тростниковых зарослей.",
+            animals: {
+                mammals: ["Кабан", "Енотовидная собака", "Ондатра", "Лисица", "Выдра", "Норка европейская"],
+                birds: ["Пеликан кудрявый", "Каравайка", "Колпица", "Малый баклан", "Белая цапля", "Серая цапля", "Орлан-белохвост", "Лебедь-шипун", "Чирок-свистунок"],
+                fish: ["Судак", "Сазан", "Тарань", "Сом", "Щука", "Лещ"]
+            },
+            plants: {
+                trees: ["Верба белая", "Тополь чёрный", "Ольха клейкая"],
+                flowers: ["Кувшинка белая", "Кубышка жёлтая", "Водяной орех", "Лотос орехоносный", "Ирис ложноаировый", "Стрелолист обыкновенный"],
+                rare: ["Лотос орехоносный", "Водяной орех", "Кувшинка белая"]
+            },
+            history: [
+                { year: "1958", text: "Создан Приазовский республиканский заказник для охраны водоплавающих птиц." },
+                { year: "1970-е", text: "Расширение территории заказника и усиление охраны." },
+                { year: "1994", text: "Включён в список водно-болотных угодий международного значения (Рамсарская конвенция)." },
+                { year: "2000-е", text: "Проведение мониторинга популяций редких видов птиц." },
+                { year: "2020-е", text: "Программы по восстановлению популяции кудрявого пеликана." }
+            ],
+            redbook: ["Пеликан кудрявый", "Орлан-белохвост", "Колпица", "Лотос орехоносный", "Выдра"],
+            tags: ["Плавни", "Птицы", "Лиманы"]
+        },
+        {
+            id: 5,
+            emoji: "🏞️",
+            name: "Тебердинский национальный парк",
+            type: "Национальный парк",
+            location: "Северный склон Большого Кавказа",
+            area: "112 606 га",
+            founded: "1936",
+            gradient: "linear-gradient(135deg, #4338ca, #3730a3)",
+            desc: "Высокогорный национальный парк (ранее — заповедник) на северном склоне Главного Кавказского хребта. Более 83% территории расположено на высоте свыше 2 000 метров. Здесь находятся около 130 ледниковых озёр, мощные водопады и ледники.",
+            animals: {
+                mammals: ["Кавказский зубр", "Кавказский тур", "Серна", "Бурый медведь", "Рысь", "Кавказская выдра", "Кабан", "Куница лесная"],
+                birds: ["Кавказский улар", "Кавказский тетерев", "Бородач", "Беркут", "Белоголовый сип", "Стенолаз краснокрылый"],
+                fish: ["Ручьевая форель", "Кавказская крестовка"]
+            },
+            plants: {
+                trees: ["Сосна крючковатая", "Берёза Литвинова", "Пихта Нордманна", "Бук восточный", "Клён высокогорный"],
+                flowers: ["Рододендрон кавказский", "Горечавка весенняя", "Примула Рупрехта", "Камнеломка Коленати", "Генциана", "Эдельвейс кавказский"],
+                rare: ["Эдельвейс кавказский", "Рододендрон кавказский", "Пихта Нордманна"]
+            },
+            history: [
+                { year: "1935", text: "Принято решение о создании Тебердинского заповедника." },
+                { year: "1936", text: "Официально учреждён Тебердинский государственный заповедник." },
+                { year: "1997", text: "Получил статус биосферного заповедника ЮНЕСКО." },
+                { year: "2009", text: "В состав заповедника вошел Архызский участок." },
+                { year: "2023", text: "Преобразован в национальный парк с расширением территории." }
+            ],
+            redbook: ["Кавказский зубр", "Кавказский тур", "Бородач", "Беркут", "Эдельвейс кавказский"],
+            tags: ["Высокогорье", "Озёра", "Ледники"]
+        },
+        {
+            id: 6,
+            emoji: "🌳",
+            name: "Горячеключевской заказник",
+            type: "Заказник",
+            location: "Горячий Ключ",
+            area: "38 000 га",
+            founded: "1989",
+            gradient: "linear-gradient(135deg, #065f46, #047857)",
+            desc: "Государственный природный заказник в предгорьях Кавказа вблизи города Горячий Ключ. Создан для охраны и восстановления популяций диких животных, а также сохранения уникальных лесных экосистем предгорий. Территория покрыта дубовыми, буковыми и грабовыми лесами.",
+            animals: {
+                mammals: ["Кабан", "Косуля европейская", "Олень благородный", "Заяц-русак", "Лисица", "Барсук", "Куница каменная", "Енот-полоскун"],
+                birds: ["Ястреб-тетеревятник", "Канюк", "Чёрный коршун", "Сойка", "Дятел зелёный", "Неясыть серая"],
+                fish: ["Голавль", "Усач кубанский", "Пескарь"]
+            },
+            plants: {
+                trees: ["Дуб скальный", "Бук восточный", "Граб обыкновенный", "Клён полевой", "Ясень обыкновенный", "Черешня дикая"],
+                flowers: ["Первоцвет весенний", "Цикламен кавказский", "Подснежник Воронова", "Морозник кавказский", "Пролеска сибирская"],
+                rare: ["Цикламен кавказский", "Подснежник Воронова"]
+            },
+            history: [
+                { year: "1864", text: "Основание города Горячий Ключ, окружающие леса используются для охоты." },
+                { year: "1989", text: "Создан Горячеключевской государственный природный заказник." },
+                { year: "2000-е", text: "Усиление охраны территории и борьба с браконьерством." },
+                { year: "2010-е", text: "Развитие экологического туризма и пеших маршрутов." },
+                { year: "2020-е", text: "Мониторинг популяций копытных животных." }
+            ],
+            redbook: ["Цикламен кавказский", "Подснежник Воронова"],
+            tags: ["Предгорья", "Дубравы", "Горячий Ключ"]
+        },
+        {
+            id: 7,
+            emoji: "🐬",
+            name: "Черноморское побережье — природный комплекс",
+            type: "Заказник",
+            location: "Черноморское побережье",
+            area: "14 500 га",
+            founded: "2002",
+            gradient: "linear-gradient(135deg, #0c4a6e, #0369a1)",
+            desc: "Комплекс особо охраняемых природных территорий на Черноморском побережье Краснодарского края. Включает прибрежные и морские экосистемы, подводные ландшафты, места обитания черноморских дельфинов и гнездования морских птиц.",
+            animals: {
+                mammals: ["Афалина (дельфин)", "Белобочка (дельфин)", "Морская свинья", "Средиземноморский тюлень-монах"],
+                birds: ["Чайка хохотунья", "Баклан хохлатый", "Буревестник малый", "Крачка чегравая", "Цапля жёлтая"],
+                fish: ["Черноморский лосось", "Морской конёк", "Камбала-калкан", "Катран (акула)", "Скат морская лисица", "Барабулька", "Луфарь"]
+            },
+            plants: {
+                trees: ["Сосна пицундская", "Можжевельник высокий", "Фисташка туполистная"],
+                flowers: ["Иглица понтийская", "Ладанник крымский", "Офрис пчелоносная", "Ирис ненастоящий"],
+                rare: ["Сосна пицундская", "Можжевельник высокий", "Тюлень-монах"]
+            },
+            history: [
+                { year: "1960-е", text: "Начало научных исследований черноморских дельфинов." },
+                { year: "1983", text: "Введён запрет на промысловый вылов дельфинов в Чёрном море." },
+                { year: "2002", text: "Создана система ООПТ на Черноморском побережье Краснодарского края." },
+                { year: "2010-е", text: "Программы по изучению и мониторингу популяций дельфинов." },
+                { year: "2020-е", text: "Развитие подводных экологических маршрутов и морского экотуризма." }
+            ],
+            redbook: ["Афалина", "Тюлень-монах", "Черноморский лосось", "Сосна пицундская"],
+            tags: ["Море", "Дельфины", "Подводный мир"]
+        }
+    ];
+
+    let activeFilter = 'all';
+
+    // ==========================================
+    // ОТРИСОВКА КАРТОЧЕК
+    // ==========================================
+    function renderCards(data) {
+        const grid = document.getElementById('reservesGrid');
+        const noResults = document.getElementById('noResults');
+
+        if (data.length === 0) {
+            grid.innerHTML = '';
+            noResults.style.display = 'block';
+            return;
+        }
+
+        noResults.style.display = 'none';
+        grid.innerHTML = data.map(r => `
+            <div class="reserve-card" onclick="openModal(${r.id})">
+                <div class="card-image" style="background: ${r.gradient}; color: white;">
+                    ${r.emoji}
+                </div>
+                <div class="card-body">
+                    <span class="card-type">🌿 ${r.type}</span>
+                    <div class="card-title">${r.name}</div>
+                    <div class="card-desc">${r.desc.substring(0, 120)}...</div>
+                    <div class="card-tags">
+                        ${r.tags.map((tag, i) => {
+                            const cls = i === 0 ? 'tag tag-green' : i === 1 ? 'tag tag-blue' : 'tag tag-amber';
+                            return `<span class="${cls}">${tag}</span>`;
+                        }).join('')}
+                    </div>
+                    <div class="card-footer">
+                        <span class="card-area">📐 ${r.area}</span>
+                        <button class="card-btn">Подробнее →</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ==========================================
+    // ФИЛЬТРАЦИЯ
+    // ==========================================
+    function filterReserves() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        let filtered = reserves;
+
+        if (activeFilter !== 'all') {
+            filtered = filtered.filter(r => r.type === activeFilter);
+        }
+
+        if (query) {
+            filtered = filtered.filter(r =>
+                r.name.toLowerCase().includes(query) ||
+                r.location.toLowerCase().includes(query) ||
+                r.desc.toLowerCase().includes(query) ||
+                r.animals.mammals.some(a => a.toLowerCase().includes(query)) ||
+                r.animals.birds.some(a => a.toLowerCase().includes(query)) ||
+                r.plants.trees.some(p => p.toLowerCase().includes(query)) ||
+                r.plants.flowers.some(p => p.toLowerCase().includes(query)) ||
+                r.redbook.some(rb => rb.toLowerCase().includes(query))
+            );
+        }
+
+        renderCards(filtered);
+    }
+
+    function setFilter(type, btn) {
+        activeFilter = type;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        filterReserves();
+    }
+
+    // ==========================================
+    // ТАБЫ
+    // ==========================================
+    function switchTab(tabName, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + tabName).classList.add('active');
+    }
+
+    // ==========================================
+    // МОДАЛЬНОЕ ОКНО
+    // ==========================================
+    function openModal(id) {
+        const r = reserves.find(x => x.id === id);
+        if (!r) return;
+
+        document.getElementById('modalEmoji').textContent = r.emoji;
+        document.getElementById('modalTitle').textContent = r.name;
+        document.getElementById('modalSubtitle').textContent = `📍 ${r.location} • ${r.type} • Основан: ${r.founded}`;
+        document.getElementById('modalDesc').textContent = r.desc;
+
+        // ИНФО
+        document.getElementById('modalInfoGrid').innerHTML = `
+            <div class="info-item">
+                <div class="info-label">Площадь</div>
+                <div class="info-value green">${r.area}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Год основания</div>
+                <div class="info-value blue">${r.founded}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Расположение</div>
+                <div class="info-value">${r.location}</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Тип</div>
+                <div class="info-value amber">${r.type}</div>
+            </div>
+        `;
+
+        // КРАСНАЯ КНИГА
+        document.getElementById('modalRedbook').innerHTML = `
+            <h3>📕 Виды из Красной книги</h3>
+            <div class="redbook-grid">
+                ${r.redbook.map(rb => `<div class="redbook-item">⚠️ ${rb}</div>`).join('')}
+            </div>
+        `;
+
+        // ЖИВОТНЫЕ
+        document.getElementById('modalAnimals').innerHTML = `
+            <div class="species-section">
+                <h3>🐻 Млекопитающие</h3>
+                <div class="species-grid">
+                    ${r.animals.mammals.map(a => `<div class="species-item animal">🐾 ${a}</div>`).join('')}
+                </div>
+            </div>
+            <div class="species-section">
+                <h3>🦅 Птицы</h3>
+                <div class="species-grid">
+                    ${r.animals.birds.map(b => `<div class="species-item bird">🪶 ${b}</div>`).join('')}
+                </div>
+            </div>
+            <div class="species-section">
+                <h3>🐟 Рыбы и водные обитатели</h3>
+                <div class="species-grid">
+                    ${r.animals.fish.map(f => `<div class="species-item fish">🐟 ${f}</div>`).join('')}
+                </div>
+            </div>
+        `;
+
+        // РАСТЕНИЯ
+        document.getElementById('modalPlants').innerHTML = `
+            <div class="species-section">
+                <h3>🌲 Деревья</h3>
+                <div class="species-grid">
+                    ${r.plants.trees.map(t => `<div class="species-item">🌳 ${t}</div>`).join('')}
+                </div>
+            </div>
+            <div class="species-section">
+                <h3>🌸 Цветы и травы</h3>
+                <div class="species-grid">
+                    ${r.plants.flowers.map(f => `<div class="species-item">🌺 ${f}</div>`).join('')}
+                </div>
+            </div>
+            <div class="species-section">
+                <h3>📕 Редкие и охраняемые растения</h3>
+                <div class="species-grid">
+                    ${r.plants.rare.map(p => `<div class="species-item" style="background:#fef2f2; color:#991b1b; border-color:#fecaca;">⚠️ ${p}</div>`).join('')}
+                </div>
+            </div>
+        `;
+
+        // ИСТОРИЯ
+        document.getElementById('modalHistory').innerHTML = `
+            <div class="history-timeline">
+                ${r.history.map(h => `
+                    <div class="timeline-item">
+                        <div class="timeline-year">${h.year}</div>
+                        <div class="timeline-text">${h.text}</div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+
+        // Сброс табов
+        document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+        document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', i === 0));
+
+        document.getElementById('modalOverlay').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalBtn() {
+        document.getElementById('modalOverlay').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function closeModal(e) {
+        if (e.target === document.getElementById('modalOverlay')) {
+            closeModalBtn();
+        }
+    }
+
+    // Первоначальная загрузка
+    renderCards(reserves);
+</script>
+
+</body>
+</html>
